@@ -7,6 +7,9 @@ const HomePage = lazy(() => import('@/pages/HomePage'))
 const ServicesPage = lazy(() => import('@/pages/ServicesPage'))
 const ServiceDetailPage = lazy(() => import('@/pages/ServiceDetailPage'))
 const AboutPage = lazy(() => import('@/pages/AboutPage'))
+const LoadersPage = lazy(() => import('@/pages/LoadersPage'))
+const DesignsPage = lazy(() => import('@/pages/DesignsPage'))
+const GiftsPage = lazy(() => import('@/pages/GiftsPage'))
 const ContactPage = lazy(() => import('@/pages/ContactPage'))
 const QuotePage = lazy(() => import('@/pages/QuotePage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
@@ -25,6 +28,9 @@ export const router = createBrowserRouter([
       { path: '/', element: page(<HomePage />) },
       { path: '/services', element: page(<ServicesPage />) },
       { path: '/services/:slug', element: page(<ServiceDetailPage />) },
+      { path: '/loaders', element: page(<LoadersPage />) },
+      { path: '/designs', element: page(<DesignsPage />) },
+      { path: '/gifts', element: page(<GiftsPage />) },
       { path: '/about', element: page(<AboutPage />) },
       { path: '/contact', element: page(<ContactPage />) },
       { path: '/quote', element: page(<QuotePage />) },

@@ -46,3 +46,37 @@ export const serviceImages: Record<string, SiteImage> = {
   'corporate-gifts': unsplash('1760602672748-6a570286ce73', 'Opening a branded gift box'),
   events: unsplash('1505373877841-8d25f7d46678', 'Presenter on stage at an event'),
 }
+
+/**
+ * Shop tour stops. These are stock placeholders: replace `src` with Print Hub's own photos,
+ * e.g. put files in client/public/images/shop/ and use '/images/shop/counter.jpg'.
+ */
+export const shopTour: Array<SiteImage & { title: string; text: string; local: string }> = [
+  {
+    local: '/images/shop/counter.jpg',
+    ...unsplash('1628891439478-c613e85af7d6', 'Business cards on the front counter'),
+    title: 'The front counter',
+    text: 'Walk in, see paper and finish samples, and talk your job through with our team.',
+  },
+  {
+    local: '/images/shop/studio.jpg',
+    ...unsplash('1611241893603-3c359704e0ee', 'Designer working on artwork'),
+    title: 'Design studio',
+    text: 'Our designers create or fix your artwork and send a proof before anything is printed.',
+  },
+  {
+    local: '/images/shop/press.jpg',
+    ...unsplash('1706895040634-62055892cbbb', 'Digital press at work'),
+    title: 'The print floor',
+    text: 'Digital and large-format presses turn proofs into sharp, colour-true prints.',
+  },
+  {
+    local: '/images/shop/finishing.jpg',
+    ...unsplash('1693031630369-bd429a57f115', 'Large format banner printing'),
+    title: 'Finishing & pickup',
+    text: 'Trimmed, laminated, mounted and packed, ready to collect or deliver.',
+  },
+]
+
+/** Hero interior shot; put the real photo at client/public/images/shop/interior.jpg. */
+export const interiorLocal = '/images/shop/interior.jpg'

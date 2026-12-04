@@ -32,7 +32,9 @@ describe('HomePage', () => {
         </MemoryRouter>
       </QueryClientProvider>,
     )
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Turning your designs into')
-    expect(await screen.findByText('Signage & Large Format')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Custom printing on T-shirts',
+    )
+    expect(await screen.findByRole('link', { name: /Signage & Large Format/ })).toBeInTheDocument()
   })
 })

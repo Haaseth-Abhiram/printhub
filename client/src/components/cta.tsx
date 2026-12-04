@@ -7,16 +7,17 @@ import { business, whatsappHref } from '@/content/business'
 /** Home: orange band with quote + call. */
 export function QuoteBandCta() {
   return (
-    <section className="bg-brand-deep text-paper">
-      <div className="container-page flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
+    <section className="relative overflow-hidden bg-gradient-to-r from-[#0e0e33] via-ink-soft to-[#0e0e33] text-paper">
+      <BrandGlow />
+      <div className="container-page relative flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
         <div>
-          <h2 className="text-3xl font-semibold md:text-4xl">Have a print job in mind?</h2>
+          <h2 className="text-3xl font-bold md:text-4xl">Have a print job in mind?</h2>
           <p className="mt-2 text-paper/85">
             Send us the details and your artwork. We reply with a price, usually the same day.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link to="/quote" className={buttonVariants({ variant: 'dark', size: 'lg' })}>
+          <Link to="/quote" className={buttonVariants({ size: 'lg' })}>
             Request a quote
           </Link>
           <a

@@ -11,7 +11,7 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
     <Reveal delay={(index % 3) * 120} className="h-full">
       <Link
         to={`/services/${service.slug}`}
-        className="group flex h-full flex-col overflow-hidden rounded-lg border bg-white transition duration-300 hover:-translate-y-1.5 hover:border-brand hover:shadow-xl"
+        className="glow-ring group flex h-full flex-col overflow-hidden rounded-2xl border bg-white hover:-translate-y-2"
       >
         <div className="relative aspect-[16/10] overflow-hidden bg-ink">
           {image && (
