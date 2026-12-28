@@ -1,5 +1,3 @@
-const u = (id: string) => `https://images.unsplash.com/photo-${id}`
-
 export interface GiftItem {
   name: string
   note: string
@@ -11,10 +9,7 @@ export interface GiftCategory {
   items: GiftItem[]
 }
 
-/**
- * Gifting & packaging catalogue. Photos are stock placeholders (Unsplash, free to use):
- * replace `image` with Print Hub's own product photos (e.g. '/images/gifts/mug.jpg').
- */
+/** Gifting & packaging catalogue. Images are cropped from Print Hub's product sheets in `public/images/gifts`. */
 export const giftCategories: GiftCategory[] = [
   {
     id: 'corporate',
@@ -23,22 +18,22 @@ export const giftCategories: GiftCategory[] = [
       {
         name: 'Corporate gift branding',
         note: 'Your logo on gifts people keep and talk about.',
-        image: u('1512909006721-3d6018887383'),
+        image: '/images/gifts/corporate-gift-branding.webp',
       },
       {
         name: 'Luxury gift boxes',
         note: 'Rigid boxes with ribbon, foil and magnetic closure.',
-        image: u('1607344645866-009c320b63e0'),
+        image: '/images/gifts/luxury-gift-boxes.webp',
       },
       {
         name: 'Festive gift hampers',
         note: 'Ramadan, Eid, National Day and year-end hampers.',
-        image: u('1513885535751-8b9238bd345a'),
+        image: '/images/gifts/festive-gift-hampers.webp',
       },
       {
         name: 'Gift wrapping & tags',
         note: 'Branded wrap, ribbons, seals and hand tags.',
-        image: u('1549465220-1a8b9238cd48'),
+        image: '/images/gifts/gift-wrapping-tags.webp',
       },
     ],
   },
@@ -49,22 +44,22 @@ export const giftCategories: GiftCategory[] = [
       {
         name: 'T-shirt printing',
         note: 'DTF, screen print, heat transfer and embroidery.',
-        image: u('1618354691373-d851c5c3a990'),
+        image: '/images/gifts/t-shirt-printing.webp',
       },
       {
         name: 'Hoodies & polos',
         note: 'Team and staff uniforms with your branding.',
-        image: u('1620799140408-edc6dcb6d633'),
+        image: '/images/gifts/hoodies-polos.webp',
       },
       {
         name: 'Mug printing',
         note: 'Sublimation mugs, full-wrap photo and logo prints.',
-        image: u('1514228742587-6b1558fcca3d'),
+        image: '/images/gifts/mug-printing.webp',
       },
       {
         name: 'Water bottles',
         note: 'Engraved or printed bottles and tumblers.',
-        image: u('1602143407151-7111542de6e8'),
+        image: '/images/gifts/water-bottles.webp',
       },
     ],
   },
@@ -75,22 +70,22 @@ export const giftCategories: GiftCategory[] = [
       {
         name: 'Headphones & earbuds',
         note: 'Logo printed or laser-engraved on audio gear.',
-        image: u('1505740420928-5e560c06d30e'),
+        image: '/images/gifts/headphones-earbuds.webp',
       },
       {
         name: 'Smart watches & bands',
         note: 'Branded straps and watch faces for staff and clients.',
-        image: u('1546868871-7041f2a55e12'),
+        image: '/images/gifts/smart-watches-bands.webp',
       },
       {
         name: 'Computer accessories',
         note: 'Mice, mouse pads and keyboards with your logo.',
-        image: u('1527814050087-3793815479db'),
+        image: '/images/gifts/computer-accessories.webp',
       },
       {
         name: 'Phone accessories',
         note: 'Cases, chargers and power banks, UV printed.',
-        image: u('1511707171634-5f897ff02aa9'),
+        image: '/images/gifts/phone-accessories.webp',
       },
     ],
   },
@@ -101,17 +96,17 @@ export const giftCategories: GiftCategory[] = [
       {
         name: 'Paper gift boxes',
         note: 'Custom sizes with spot UV, foil and embossing.',
-        image: u('1627384113743-6bd5a479fffd'),
+        image: '/images/gifts/paper-gift-boxes.webp',
       },
       {
         name: 'Perfume & cosmetic boxes',
         note: 'Premium cartons that lift your product.',
-        image: u('1585386959984-a4155224a1ad'),
+        image: '/images/gifts/perfume-cosmetic-boxes.webp',
       },
       {
         name: 'Shopping & tote bags',
         note: 'Paper and cloth bags printed with your brand.',
-        image: u('1544816155-12df9643f363'),
+        image: '/images/gifts/shopping-tote-bags.webp',
       },
     ],
   },
@@ -122,22 +117,22 @@ export const giftCategories: GiftCategory[] = [
       {
         name: 'Pen printing',
         note: 'Metal and plastic pens, logo printed or engraved.',
-        image: u('1585336261022-680e295ce3fe'),
+        image: '/images/gifts/pen-printing.webp',
       },
       {
         name: 'Notebooks & diaries',
         note: 'Branded journals with custom covers.',
-        image: u('1517842645767-c639042777db'),
+        image: '/images/gifts/notebooks-diaries.webp',
       },
       {
         name: 'Calendars & planners',
         note: 'Desk and wall calendars for the new year.',
-        image: u('1506784365847-bbad939e9335'),
+        image: '/images/gifts/calendars-planners.webp',
       },
       {
         name: 'Office stationery',
         note: 'Letterheads, folders, envelopes and more.',
-        image: u('1625225233840-695456021cde'),
+        image: '/images/gifts/office-stationery.webp',
       },
     ],
   },

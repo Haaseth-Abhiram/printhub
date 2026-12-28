@@ -13,7 +13,7 @@ import {
   Phone,
   X,
 } from 'lucide-react'
-import { ScrollProgress, BrandStrip } from '@/components/fx'
+import { ScrollProgress } from '@/components/fx'
 import { ServiceIcon } from '@/components/ServiceIcon'
 import { useServices } from '@/hooks/use-services'
 import { Logo } from '@/components/Logo'
@@ -52,79 +52,6 @@ function useOpenNow() {
   return open
 }
 
-function TopBar() {
-  const open = useOpenNow()
-  const wa = whatsappHref()
-  const social =
-    'flex size-7 items-center justify-center rounded-full bg-brand text-ink transition hover:scale-110'
-  return (
-    <div className="hidden bg-ink text-xs text-paper/80 md:block">
-      <div className="container-page flex h-11 items-center justify-between gap-6">
-        <div className="flex items-center gap-6">
-          <a href={business.phoneHref} className="flex items-center gap-2 hover:text-brand">
-            <Phone className="size-3.5 text-brand" /> {business.phoneDisplay}
-          </a>
-          {business.email && (
-            <a
-              href={`mailto:${business.email}`}
-              className="flex items-center gap-2 hover:text-brand"
-            >
-              <Mail className="size-3.5 text-brand" /> {business.email}
-            </a>
-          )}
-          <span className="hidden items-center gap-2 lg:flex">
-            <Clock className="size-3.5 text-brand" /> {business.hours}
-          </span>
-        </div>
-        <div className="flex items-center gap-5">
-          <span className="flex items-center gap-2 font-medium text-paper">
-            <span className="relative flex size-2">
-              <span
-                className={cn(
-                  'absolute inline-flex size-full animate-ping rounded-full opacity-75',
-                  open ? 'bg-[#8dc63f]' : 'bg-red-500',
-                )}
-              />
-              <span
-                className={cn(
-                  'relative inline-flex size-2 rounded-full',
-                  open ? 'bg-[#8dc63f]' : 'bg-red-500',
-                )}
-              />
-            </span>
-            {open ? 'Open now' : 'Closed now'}
-          </span>
-          <a
-            href={business.mapLink}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Find us on the map"
-            className={social}
-          >
-            <MapPin className="size-3.5" />
-          </a>
-          {wa && (
-            <a href={wa} target="_blank" rel="noreferrer" aria-label="WhatsApp" className={social}>
-              <MessageCircle className="size-3.5" />
-            </a>
-          )}
-          {business.instagram && (
-            <a
-              href={business.instagram}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              className={social}
-            >
-              <InstagramIcon className="size-3.5" />
-            </a>
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function ServicesMenu() {
   const { data: services } = useServices()
   const [open, setOpen] = useState(false)
@@ -142,10 +69,8 @@ function ServicesMenu() {
     >
       <Link
         to="/services"
-        className={cn(
-          'flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors',
-          active ? 'bg-brand/15 text-brand-deep' : 'text-ink hover:bg-ink/5',
-        )}
+        data-active={active}
+        className="ph-nav-link flex items-center gap-1 px-3 py-2 text-[0.95rem] font-semibold text-navy transition-colors duration-200"
         aria-haspopup="true"
         aria-expanded={open}
       >
@@ -208,18 +133,17 @@ function Header() {
     }
   }, [open])
 
-  const pill = ({ isActive }: { isActive: boolean }) =>
-    cn(
-      'rounded-full px-4 py-2 text-sm font-medium transition-colors',
-      isActive ? 'bg-brand/15 text-brand-deep' : 'text-ink hover:bg-ink/5',
-    )
+  const pill = () =>
+    'ph-nav-link px-3 py-2 text-[0.95rem] font-semibold text-navy transition-colors duration-200'
 
   return (
     <>
       <header
         className={cn(
-          'sticky top-0 z-40 border-b bg-white/95 backdrop-blur-xl transition-shadow duration-300',
-          scrolled ? 'border-border shadow-lg shadow-ink/10' : 'border-transparent',
+          'sticky top-0 z-40 border-b bg-pearl transition-shadow duration-300',
+          scrolled
+            ? 'border-border shadow-[0_8px_24px_-12px_rgba(16,19,51,.35)]'
+            : 'border-transparent shadow-[0_4px_14px_-10px_rgba(16,19,51,.25)]',
         )}
       >
         <div
@@ -266,11 +190,11 @@ function Header() {
               to="/quote"
               className={buttonVariants({
                 className:
-                  'group h-11 rounded-full bg-ink px-6 font-semibold text-paper shadow-lg shadow-ink/20 hover:bg-ink-soft',
+                  'ph-arrow-btn h-11 rounded-full bg-navy px-6 font-semibold text-pearl shadow-md shadow-navy/20 hover:bg-ink-soft hover:shadow-navy/30',
               })}
             >
               Get a quote
-              <ArrowRight className="size-4 text-brand transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="size-4" />
             </Link>
           </div>
 
@@ -288,7 +212,7 @@ function Header() {
 
       <div
         className={cn(
-          'fixed inset-x-0 bottom-0 z-30 overflow-y-auto bg-white transition-all duration-300 md:hidden',
+          'fixed inset-x-0 bottom-0 z-30 overflow-y-auto bg-pearl transition-all duration-300 md:hidden',
           open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-3 opacity-0',
         )}
         style={{ top: scrolled ? '4rem' : '5rem' }}
@@ -306,7 +230,9 @@ function Header() {
               className={({ isActive }) =>
                 cn(
                   'flex items-baseline gap-4 border-b border-border py-4 font-display text-3xl',
-                  isActive ? 'text-brand-deep' : 'text-ink',
+                  isActive
+                    ? 'text-navy underline decoration-brand decoration-4 underline-offset-8'
+                    : 'text-ink',
                 )
               }
             >
@@ -318,10 +244,10 @@ function Header() {
             to="/quote"
             className={buttonVariants({
               size: 'lg',
-              className: 'mt-8 w-full rounded-full bg-ink text-paper hover:bg-ink-soft',
+              className: 'ph-arrow-btn mt-8 w-full rounded-full bg-navy text-pearl hover:bg-ink-soft',
             })}
           >
-            Get a free quote <ArrowRight className="size-4 text-brand" />
+            Get a free quote <ArrowRight className="size-4" />
           </Link>
           <div className="mt-8 space-y-4 text-sm text-muted-foreground">
             <a href={business.phoneHref} className="flex items-center gap-3 font-medium text-ink">
@@ -342,72 +268,123 @@ function Header() {
 }
 
 function Footer() {
+  const { data: services } = useServices()
+  const open = useOpenNow()
+  const wa = whatsappHref()
+  const head = 'font-display text-sm font-bold tracking-wide text-white uppercase'
+  const link = 'text-white/70 transition-colors duration-200 hover:text-brand'
   return (
-    <footer className="bg-ink text-paper/75">
-      <BrandStrip />
-      <div className="container-page grid gap-10 py-14 md:grid-cols-4">
-        <div className="space-y-4 md:col-span-2">
-          <Logo className="h-20" />
-          <p className="max-w-sm text-sm">
+    <footer className="geo-dark relative bg-navy text-sm text-white/70">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1.3fr]">
+        <div className="space-y-4">
+          <Logo onDark className="h-20" />
+          <p className="max-w-xs">
             {business.legalName}: graphic design, printing, signage and branding for businesses and
             individuals across Abu Dhabi and the UAE.
           </p>
-          {business.instagram && (
+          <div className="flex items-center gap-3">
+            {business.instagram && (
+              <a
+                href={business.instagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="flex size-10 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-navy"
+              >
+                <InstagramIcon className="size-4" />
+              </a>
+            )}
+            {wa && (
+              <a
+                href={wa}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+                className="flex size-10 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-navy"
+              >
+                <MessageCircle className="size-4" />
+              </a>
+            )}
             <a
-              href={business.instagram}
+              href={business.mapLink}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 text-sm hover:text-brand"
+              aria-label="Find us on the map"
+              className="flex size-10 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-navy"
             >
-              <InstagramIcon className="size-4" /> @printhubprintingservices
+              <MapPin className="size-4" />
             </a>
-          )}
+          </div>
         </div>
-        <div className="space-y-3 text-sm">
-          <h3 className="font-display text-base text-paper">Explore</h3>
+        <div className="space-y-3">
+          <h3 className={head}>Explore</h3>
           <ul className="space-y-2">
             {[...nav, { to: '/quote', label: 'Get a quote' }].map((item) => (
               <li key={item.to}>
-                <Link to={item.to} className="hover:text-brand">
+                <Link to={item.to} className={link}>
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
-        <div className="space-y-3 text-sm">
-          <h3 className="font-display text-base text-paper">Visit or call</h3>
+        <div className="space-y-3">
+          <h3 className={head}>Services</h3>
+          <ul className="space-y-2">
+            {services?.map((s) => (
+              <li key={s.slug}>
+                <Link to={`/services/${s.slug}`} className={link}>
+                  {s.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="space-y-3">
+          <h3 className={head}>Visit or call</h3>
           <p className="flex gap-2">
             <MapPin className="mt-0.5 size-4 shrink-0 text-brand" />
-            <span>
+            <a
+              href={business.mapLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Print Hub location in Google Maps"
+              className={link}
+            >
               {business.addressLines.map((l) => (
                 <span key={l} className="block">
                   {l}
                 </span>
               ))}
-            </span>
+            </a>
           </p>
           <p className="flex gap-2">
             <Phone className="mt-0.5 size-4 shrink-0 text-brand" />
-            <a href={business.phoneHref} className="hover:text-brand">
+            <a href={business.phoneHref} className={link}>
               {business.phoneDisplay}
             </a>
           </p>
           {business.email && (
             <p className="flex gap-2">
               <Mail className="mt-0.5 size-4 shrink-0 text-brand" />
-              <a href={`mailto:${business.email}`} className="hover:text-brand">
+              <a href={`mailto:${business.email}`} className={link}>
                 {business.email}
               </a>
             </p>
           )}
           <p className="flex gap-2">
             <Clock className="mt-0.5 size-4 shrink-0 text-brand" />
-            {business.hours}
+            <span>
+              {business.hours}
+              <span className="mt-1 flex items-center gap-2 font-medium text-white">
+                <span className={cn('size-2 rounded-full', open ? 'bg-[#22a35a]' : 'bg-red-500')} />
+                {open ? 'Open now' : 'Closed now'}
+              </span>
+            </span>
           </p>
         </div>
       </div>
-      <div className="border-t border-white/10">
+      <div className="border-t border-white/15">
         <div className="container-page flex flex-col justify-between gap-2 py-5 text-xs sm:flex-row">
           <span>
             © {new Date().getFullYear()} {business.legalName}. All rights reserved.
@@ -432,7 +409,7 @@ function BackToTop() {
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       className={cn(
-        'fixed right-5 bottom-24 z-50 flex size-11 items-center justify-center rounded-full border border-white/15 bg-ink text-paper shadow-lg transition-all hover:border-brand hover:text-brand',
+        'fixed right-5 bottom-24 z-50 flex size-11 items-center justify-center rounded-full border border-border bg-white text-navy shadow-lg transition-all hover:border-brand hover:bg-brand',
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0',
       )}
     >
@@ -463,14 +440,13 @@ export function SiteLayout() {
     window.scrollTo(0, 0)
   }, [pathname])
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-ink">
+    <div className="flex min-h-screen flex-col bg-pearl text-ink">
       <a
         href="#main"
         className="sr-only z-[200] rounded bg-brand px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
-      <TopBar />
       <Header />
       <main id="main" className="flex-1">
         <Outlet />

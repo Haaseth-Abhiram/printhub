@@ -18,7 +18,7 @@ export function HeroBackdrop({ image }: { image: SiteImage }) {
         className="size-full animate-hero-zoom object-cover"
         fetchPriority="high"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a28] via-[#0a0a28]/80 to-[#0a0a28]/30" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0b1327] via-[#0b1327]/80 to-[#0b1327]/30" />
     </div>
   )
 }

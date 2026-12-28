@@ -33,7 +33,7 @@ describe('HomePage', () => {
       </QueryClientProvider>,
     )
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Custom printing on T-shirts',
+      'Make your brand impossible to ignore.',
     )
     expect(await screen.findByRole('link', { name: /Signage & Large Format/ })).toBeInTheDocument()
   })

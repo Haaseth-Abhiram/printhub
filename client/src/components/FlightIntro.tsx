@@ -237,7 +237,7 @@ function Shopfront() {
           <stop offset="1" stopColor="#080808" />
         </linearGradient>
         <radialGradient id="door" cx=".5" cy=".6" r=".7">
-          <stop offset="0" stopColor="#fffaf0" />
+          <stop offset="0" stopColor="#f2ebe1" />
           <stop offset=".6" stopColor="#ffd9a0" />
           <stop offset="1" stopColor="#f7941d" />
         </radialGradient>
@@ -377,7 +377,7 @@ export function FlightBackdrop({ p }: { p: number }) {
         style={{
           opacity: glow,
           background:
-            'radial-gradient(circle at 50% 50%, #fffaf0 0%, #ffd9a0 35%, #f7941d 70%, transparent 100%)',
+            'radial-gradient(circle at 50% 50%, #f2ebe1 0%, #ffd9a0 35%, #f7941d 70%, transparent 100%)',
         }}
       />
       <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/50 to-transparent" />

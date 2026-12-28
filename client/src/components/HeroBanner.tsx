@@ -54,11 +54,11 @@ export function HeroBanner() {
   return (
     <section
       aria-roledescription="carousel"
-      className="relative isolate flex min-h-[34rem] items-center overflow-hidden bg-[#0e0e33] text-paper md:min-h-[calc(100svh-7.5rem)] lg:max-h-[52rem]"
+      className="relative isolate flex min-h-[34rem] items-center overflow-hidden bg-[#101a31] text-paper md:min-h-[calc(100svh-7.5rem)] lg:max-h-[52rem]"
     >
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_30%,#2a2a7a_0%,#14143f_45%,#0a0a28_100%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_30%,#2a2a7a_0%,#14143f_45%,#0b1327_100%)]"
       />
 
       {slides.map((s, idx) =>
@@ -90,11 +90,11 @@ export function HeroBanner() {
 
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-[#0e0e33] from-0% via-[#0e0e33]/75 via-35% to-[#0e0e33]/0 to-70%"
+        className="absolute inset-0 bg-gradient-to-r from-[#101a31] from-0% via-[#101a31]/75 via-35% to-[#101a31]/0 to-70%"
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-[#0e0e33]/50 via-transparent to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-[#101a31]/50 via-transparent to-transparent"
       />
 
       <div className="container-page relative z-10 py-16">

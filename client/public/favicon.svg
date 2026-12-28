@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 26 1212 1204">
+<style>rect{stroke:none}@media (prefers-color-scheme:dark){rect{stroke:#c49f5f;stroke-width:28}}</style>
+<rect x="34" y="40" width="1184" height="1176" rx="240" fill="#0d1530"/>
+<path fill="#c49f5f" fill-rule="evenodd" d="M312 1010V420Q312 241 490 241H715C860 241 945 360 945 500C945 650 840 775 700 775H466V1010Z M655,330 L702,399 L784,383 L768,465 L837,512 L768,559 L784,641 L702,625 L655,694 L608,625 L526,641 L542,559 L473,512 L542,465 L526,383 L608,399Z"/>
+</svg>

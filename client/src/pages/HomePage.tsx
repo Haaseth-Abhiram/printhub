@@ -1,18 +1,19 @@
-import { HeroBanner } from '@/components/HeroBanner'
-import { ServicesShowcase } from '@/components/HomeSections'
-import { AboutSection, HowItWorks } from '@/components/HomeSections2'
-import { PerkBar } from '@/components/HomeExtras'
-import { QuoteBandCta } from '@/components/cta'
+import { Hero } from '@/components/home/Hero'
+import { Benefits } from '@/components/home/Benefits'
+import { ServiceCards } from '@/components/home/ServiceCards'
+import { AboutPartner } from '@/components/home/AboutPartner'
+import { Workflow } from '@/components/home/Workflow'
+import { QuoteBanner } from '@/components/home/QuoteBanner'
 
 export default function HomePage() {
   return (
     <>
-      <HeroBanner />
-      <PerkBar />
-      <ServicesShowcase />
-      <AboutSection />
-      <HowItWorks />
-      <QuoteBandCta />
+      <Hero />
+      <Benefits />
+      <ServiceCards />
+      <AboutPartner />
+      <Workflow />
+      <QuoteBanner />
     </>
   )
 }

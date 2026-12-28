@@ -7,7 +7,7 @@ import { business, whatsappHref } from '@/content/business'
 /** Home: orange band with quote + call. */
 export function QuoteBandCta() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-[#0e0e33] via-ink-soft to-[#0e0e33] text-paper">
+    <section className="relative overflow-hidden bg-gradient-to-r from-[#101a31] via-ink-soft to-[#101a31] text-paper">
       <BrandGlow />
       <div className="container-page relative flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
         <div>

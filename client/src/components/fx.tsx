@@ -8,7 +8,7 @@ export const palette = ['#f05a2b', '#f7941d', '#e5128c', '#8dc63f', '#27aae1']
 export function BrandStrip({ className }: { className?: string }) {
   return (
     <div aria-hidden className={cn('flex h-1 w-full', className)}>
-      {palette.map((c) => (
+      {['#00a9df', '#ec008c', '#ffd200'].map((c) => (
         <span key={c} className="flex-1" style={{ background: c }} />
       ))}
     </div>

@@ -11,14 +11,26 @@
  * backgrounds where the bright orange would be too faint to read.
  */
 :root {
+  /* Luxe Pearl design tokens: the single source for the site palette */
+  --pearl: #faf7f0; /* primary background */
+  --cream: #f2ebe1; /* secondary background */
+  --card: #fffdfa; /* card background */
+  --navy: #101a31; /* brand, text, footer */
+  --gold: #c4a46c; /* accent */
+  --gold-deep: #a98648; /* accent hover */
+  --gold-text: #8a6a30; /* gold small text on light (AA contrast) */
+  --stone: #e5dcd0; /* secondary accent */
+  --line: #e2d8c9; /* borders and dividers */
+  --text-soft: #68635d; /* secondary text */
+
   --radius: 0.5rem;
-  --background: #f4f5fa;
-  --foreground: #14143f;
-  --muted-foreground: #5b5d78;
+  --background: var(--pearl);
+  --foreground: var(--navy);
+  --muted-foreground: var(--text-soft);
   --destructive: #c4161c;
-  --border: #e3e5f0;
-  --input: #d4d4d4;
-  --ring: #c9a24a;
+  --border: var(--line);
+  --input: #d9cdbb;
+  --ring: var(--gold);
 }
 
 @theme inline {
@@ -35,13 +47,23 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   /* Brand */
-  --color-ink: #14143f;
-  --color-ink-soft: #1d1d58;
-  --color-paper: #f4f5fa;
-  --color-brand: #c9a24a;
-  --color-brand-deep: #8a6a1c;
+  --color-ink: var(--navy);
+  --color-ink-soft: #1b2744;
+  --color-navy: var(--navy);
+  --color-paper: var(--cream);
+  --color-pearl: var(--pearl);
+  --color-card: var(--card);
+  --color-stone: var(--stone);
+  --color-white: var(--card);
+  --color-brand: var(--gold);
+  --color-brand-hover: var(--gold-deep);
+  --color-brand-deep: var(--gold-text);
+  --color-cyan: #00aeef;
+  --color-magenta: #ec008c;
+  --color-yellow: #ffd200; /* CMYK logo strip only */
   /* Animations */
-  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: ph-fade-in 0.6s ease-out both;
   --animate-pop-in: pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-hero-zoom: hero-zoom 9s ease-out both;
   --animate-underline: underline-draw 0.9s 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -50,7 +72,7 @@
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -90,12 +112,10 @@
 /* Scroll reveal: elements with .reveal fade up when useReveal() adds .is-visible. */
 .reveal {
   opacity: 0;
-  transform: translateY(44px) scale(0.96);
-  filter: blur(8px);
+  transform: translateY(22px);
   transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -108,8 +128,8 @@
   height: 3px;
   width: 0;
   border-radius: 9999px;
-  background: linear-gradient(90deg, var(--color-brand), #f1d98a);
-  transition: width 1s 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--color-brand);
+  transition: width 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .reveal.is-visible .rule-draw {
   width: 4rem;
@@ -175,7 +195,7 @@ h3 {
 .glow-ring:hover {
   box-shadow:
     0 0 0 2px var(--color-brand),
-    0 24px 50px -12px rgba(201, 162, 74, 0.45);
+    0 24px 50px -12px rgba(196, 164, 108, 0.45);
 }
 /* Underline that slides in under text links. */
 .link-slide {
@@ -213,8 +233,8 @@ h3 {
 @utility container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 76rem;
-  padding-inline: 1.25rem;
+  max-width: 120rem;
+  padding-inline: clamp(1rem, 3.5vw, 4.5rem);
 }
 
 @layer base {
@@ -291,7 +311,7 @@ h3 {
   mask-image: linear-gradient(to bottom, #000, transparent 85%);
 }
 .text-shine {
-  background-image: linear-gradient(100deg, #b8892f, #f3dc9a 45%, #c9a24a 75%, #f3dc9a);
+  background-image: linear-gradient(100deg, #a98648, #e3cc9d 45%, #c4a46c 75%, #e3cc9d);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -529,7 +549,7 @@ h3 {
   height: 40px;
   margin: -20px 0 0 -20px;
   border-radius: 9999px;
-  background: radial-gradient(circle, #f3dc9a, #c9a24a);
+  background: radial-gradient(circle, #e3cc9d, #c4a46c);
   animation: ex-bloom-dot 0.8s cubic-bezier(0.5, 0, 0.2, 1) forwards;
   z-index: 5;
 }
@@ -553,5 +573,875 @@ h3 {
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+/* ═══════════ Print Hub redesign: home page motion ═══════════ */
+.ph-scene[data-offscreen='true'] *,
+.ph-scene[data-offscreen='true'] {
+  animation-play-state: paused !important;
+}
+.ph-rule {
+  height: 4px;
+  width: 0;
+  border-radius: 9999px;
+  transition: width 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.is-visible .ph-rule {
+  width: 72%;
+}
+.reveal {
+  /* calmer reveal than the legacy site: fade up, no blur */
+  transform: translateY(26px);
+  filter: none;
+  transition-duration: 0.7s;
+}
+@keyframes ph-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(10px, 8px, 0) rotate(0.6deg);
+  }
+}
+.ph-sway {
+  animation: ph-sway 9s ease-in-out infinite;
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+}
+/* benefit icon micro-animations (hover / focus only) */
+.ph-icon {
+  display: inline-flex;
+  transition: transform 0.3s ease;
+}
+.group:hover .ph-i-tick {
+  animation: ph-tick 0.6s ease;
+}
+.group:hover .ph-i-write {
+  animation: ph-write 0.6s ease;
+}
+.group:hover .ph-i-pop {
+  animation: ph-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .ph-i-drive {
+  animation: ph-drive 0.7s ease;
+}
+@keyframes ph-tick {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-14deg);
+  }
+  65% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes ph-write {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  30% {
+    transform: translate(4px, -3px) rotate(8deg);
+  }
+  60% {
+    transform: translate(-3px, 2px) rotate(-6deg);
+  }
+}
+@keyframes ph-pop {
+  50% {
+    transform: scale(1.22);
+  }
+}
+@keyframes ph-drive {
+  0% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(10px);
+  }
+  55% {
+    transform: translateX(-8px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* animated button arrows */
+.ph-arrow-btn svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ph-arrow-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* nav underline */
+.ph-nav-link {
+  position: relative;
+}
+.ph-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: 0.2rem;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ph-nav-link:hover::after,
+.ph-nav-link[data-active='true']::after,
+.ph-nav-link[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+/* workflow */
+@keyframes ph-ball-x {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 0.875rem);
+  }
+}
+@keyframes ph-ball-y {
+  from {
+    top: 0;
+  }
+  to {
+    top: calc(100% - 0.875rem);
+  }
+}
+.ph-ball {
+  top: 50%;
+  margin-top: -0.4rem;
+  animation: ph-ball-x 2.9s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+@media (max-width: 767px) {
+  .ph-ball {
+    top: 0;
+    left: 50%;
+    margin: 0 0 0 -0.45rem;
+    animation: ph-ball-y 2.9s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-sway,
+  .ph-edge-l,
+  .ph-edge-r {
+    animation: none !important;
+  }
+}
+
+/* ═══ hero: immersive press scene ═══ */
+@property --p {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+.ph-scene-mask {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, #000 17%),
+    linear-gradient(180deg, #000 80%, transparent 100%);
+  mask-image:
+    linear-gradient(90deg, transparent 0, #000 17%),
+    linear-gradient(180deg, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* One sheet, five artworks. Each layer is the same warped paper, revealed top to bottom from the rollers. */
+.ph-paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  --p0: 28%;
+  --p1: 96%;
+  --p: var(--p0);
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--p) - 9%), transparent var(--p));
+  mask-image: linear-gradient(180deg, #000 calc(var(--p) - 9%), transparent var(--p));
+}
+.ph-paper-blank {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.ph-paper-live .ph-paper-blank {
+  opacity: 1;
+}
+.ph-paper[data-s='printing'] {
+  opacity: 1;
+  animation: ph-print 3.9s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+}
+.ph-paper[data-s='done'] {
+  opacity: 1;
+  --p: var(--p1);
+}
+.ph-paper[data-s='out'] {
+  opacity: 0;
+  --p: var(--p1);
+  transition: opacity 0.4s ease;
+}
+@keyframes ph-print {
+  from {
+    --p: var(--p0);
+  }
+  to {
+    --p: var(--p1);
+  }
+}
+[data-offscreen='true'] .ph-paper {
+  animation-play-state: paused;
+}
+@keyframes ph-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ph-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.ph-underline {
+  animation: ph-underline 0.5s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Home hero artwork: blends into the pearl background instead of sitting in a card. */
+.ph-hero-img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+}
+@media (min-width: 1280px) {
+  .ph-hero-img {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, #000 30%),
+      linear-gradient(to bottom, transparent 0, #000 7%, #000 84%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0, #000 30%),
+      linear-gradient(to bottom, transparent 0, #000 7%, #000 84%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+.ph-hero-img-in {
+  animation: ph-fade-in 1s ease-out both;
+}
+.ph-hero-underline {
+  animation: ph-underline 0.8s 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ph-swatch {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ph-swatch {
+  animation: ph-swatch 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ph-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.ph-progress {
+  transform-origin: left;
+  animation: ph-progress var(--slot, 4.9s) linear forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-paper {
+    display: none;
+  }
+  .ph-progress {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ---- service cards ----
+   Every card shows its finished, branded photograph. Scenes only add a short effect on top of it, clipped
+   to the product surface, and fade away again so the card always returns to the finished image. */
+@property --w {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+.ph-fx-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.32s ease;
+}
+.ph-fx-wrap[data-leaving] {
+  opacity: 0;
+}
+
+/* entrance: the six cards fade up one after another (about a second in all) */
+.ph-svc-pre {
+  opacity: 0;
+}
+.ph-svc-in {
+  animation: ph-svc-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ph-svc-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* gentle focus on the gifting photograph while its scene plays */
+.ph-media {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ph-media[data-focus][data-active] {
+  transform: scale(1.03);
+}
+.ph-media[data-focus][data-active] img {
+  animation: ph-focus 0.9s ease-out both;
+}
+@keyframes ph-focus {
+  from {
+    filter: blur(1.4px);
+  }
+  to {
+    filter: blur(0);
+  }
+}
+
+/* 1. gifting: warm gold reflection */
+.fx-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 226, 160, 0.3) 50%,
+    transparent 60%
+  );
+  background-size: 300% 100%;
+  mix-blend-mode: screen;
+  animation: fx-sheen 1.1s ease-in-out both;
+}
+@keyframes fx-sheen {
+  from {
+    background-position: 100% 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    background-position: 0% 0;
+    opacity: 0;
+  }
+}
+
+.fx-sheen-white {
+  background-image: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.8) 50%,
+    transparent 60%
+  );
+  mix-blend-mode: normal;
+}
+
+/* 2. digital: a second sheet emerges from the output rollers, pushing the first one out */
+.fx-emerge {
+  animation: fx-emerge 2.3s cubic-bezier(0.25, 0.6, 0.3, 1) 0.2s both;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+}
+@keyframes fx-emerge {
+  from {
+    transform: translateY(-300px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* 3. signage: left-to-right reveal with a soft illumination */
+.fx-sign {
+  filter: brightness(1.24) contrast(1.04) saturate(1.1);
+  --w: 0%;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--w) - 16%), transparent var(--w));
+  mask-image: linear-gradient(90deg, #000 calc(var(--w) - 16%), transparent var(--w));
+  animation: fx-sign 2.2s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+}
+@keyframes fx-sign {
+  0% {
+    --w: 0%;
+    opacity: 1;
+  }
+  70% {
+    --w: 118%;
+    opacity: 1;
+  }
+  100% {
+    --w: 118%;
+    opacity: 0;
+  }
+}
+
+/* 4. graphic design */
+.fx-sel {
+  border: 1px solid #2d8cf0;
+  opacity: 0;
+  animation: fx-show 2.2s ease 0.95s both;
+}
+.fx-sel i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border: 1px solid #2d8cf0;
+}
+@keyframes fx-show {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.fx-hue {
+  mix-blend-mode: hue;
+  opacity: 0;
+  animation: fx-hue 0.9s ease both;
+}
+@keyframes fx-hue {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35%,
+  60% {
+    opacity: 0.9;
+  }
+}
+.fx-cursor {
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  animation: fx-cursor 3.3s cubic-bezier(0.45, 0, 0.25, 1) 0.1s both;
+}
+@keyframes fx-cursor {
+  0% {
+    transform: translate(430px, 262px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  30% {
+    transform: translate(347px, 174px) scale(1);
+  }
+  34% {
+    transform: translate(347px, 174px) scale(0.85);
+  }
+  38% {
+    transform: translate(347px, 174px) scale(1);
+  }
+  60% {
+    transform: translate(300px, 216px);
+  }
+  78% {
+    transform: translate(335px, 214px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(430px, 262px);
+    opacity: 0;
+  }
+}
+
+/* 5. apparel: a clean patch of fabric hides the chest logo, then it is printed back in left to right */
+.fx-patch {
+  --w: 0%;
+  -webkit-mask-image:
+    radial-gradient(closest-side, #000 90%, transparent 100%),
+    linear-gradient(90deg, transparent calc(var(--w) - 7%), #000 var(--w));
+  mask-image:
+    radial-gradient(closest-side, #000 90%, transparent 100%),
+    linear-gradient(90deg, transparent calc(var(--w) - 7%), #000 var(--w));
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  animation: fx-patch 2.3s cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+@keyframes fx-patch {
+  0% {
+    --w: 0%;
+    opacity: 0;
+  }
+  14% {
+    --w: 0%;
+    opacity: 1;
+  }
+  26% {
+    --w: 0%;
+  }
+  100% {
+    --w: 112%;
+    opacity: 1;
+  }
+}
+.fx-heat {
+  width: 10px;
+  background: linear-gradient(90deg, transparent, rgba(196, 164, 108, 0.22), transparent);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  animation: fx-heat 2.3s cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+@keyframes fx-heat {
+  0%,
+  26% {
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+  32% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(118px);
+    opacity: 0;
+  }
+}
+
+/* 6. stationery: a second card slides in and settles */
+.fx-card {
+  filter: drop-shadow(0 4px 5px rgba(16, 27, 48, 0.3));
+  animation: fx-card 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+@keyframes fx-card {
+  from {
+    opacity: 0;
+    transform: translateX(150px) rotate(3deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-svc-pre {
+    opacity: 1;
+  }
+  .ph-svc-in {
+    animation: none;
+  }
+  .ph-fx-wrap {
+    display: none;
+  }
+  .ph-media[data-focus][data-active] {
+    transform: none;
+  }
+}
+
+/* ---- services page ---- */
+.sv-media {
+  transition: transform 0.3s ease-out;
+}
+.sv-card:hover .sv-media,
+.sv-card:focus-visible .sv-media {
+  transform: scale(1.03);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-card:hover .sv-media,
+  .sv-card:focus-visible .sv-media {
+    transform: none;
+  }
+}
+
+/* process timeline */
+.sv-node {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+.sv-node[data-on='1'] {
+  background: #f2ebe1;
+  border-color: #c4a46c;
+}
+.sv-check {
+  transform: scale(0);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
+}
+.sv-node[data-on='1'] .sv-check {
+  transform: scale(1);
+}
+.sv-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid #c4a46c;
+  animation: sv-pulse 0.9s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes sv-pulse {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+.sv-fill[data-phase='reset'] {
+  transition: transform 0.5s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-pulse::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* services hero: the products reveal once, then stay put */
+.sv-hero-img {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12%);
+  animation: sv-hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+@keyframes sv-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.sv-accent i {
+  transform-origin: left;
+  animation: sv-accent 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.sv-accent i:nth-child(2) {
+  animation-delay: 0.22s;
+}
+.sv-accent i:nth-child(3) {
+  animation-delay: 0.34s;
+}
+@keyframes sv-accent {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-hero-img,
+  .sv-accent i {
+    animation: none;
+  }
+}
+
+/* services grid: 1 column phones, 2 tablets, 3 small desktops, 5 on wide screens (two even rows of five) */
+.sv-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .sv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .sv-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+@media (min-width: 1100px) {
+  .sv-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1360px) {
+  .sv-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* the printed colour is revealed left to right inside one surface (it starts muted, never blank) */
+.fx-desat {
+  filter: grayscale(0.95) brightness(1.06) contrast(0.92);
+  --w: 0%;
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--w) - 10%), #000 var(--w));
+  mask-image: linear-gradient(90deg, transparent calc(var(--w) - 10%), #000 var(--w));
+  animation: fx-desat 2.2s cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+@keyframes fx-desat {
+  0% {
+    --w: 0%;
+    opacity: 0;
+  }
+  12% {
+    --w: 0%;
+    opacity: 1;
+  }
+  24% {
+    --w: 0%;
+  }
+  100% {
+    --w: 112%;
+    opacity: 1;
+  }
+}
+
+/* service detail hero photograph: reveals once, then stays put */
+.sv-reveal {
+  animation: sv-hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-reveal {
+    animation: none;
+  }
+}
+
+/* contact form success tick draws itself once */
+.ct-tick {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: ct-draw 0.5s ease-out 0.15s forwards;
+}
+@keyframes ct-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-tick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Homepage-only wide container: 1600px max, centred, equal side padding that steps with the screen */
+@utility home-wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 108rem; /* 1600px of content plus 2 x 64px padding */
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 2.5rem;
+  }
+  @media (min-width: 1536px) {
+    padding-inline: 4rem;
+  }
+}
+
+/* Shared homepage container: content capped at 1280px, centred, equal side padding (16px mobile, 24px tablet, 48px desktop) */
+@utility home-container {
+  --pad: 1rem;
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(80rem + 2 * var(--pad));
+  padding-inline: var(--pad);
+  @media (min-width: 640px) {
+    --pad: 1.5rem;
+  }
+  @media (min-width: 1280px) {
+    --pad: 3rem;
+  }
+}
+
+/* Arabic-inspired eight-point star lattice. Subtle by design: low opacity, gold line work. */
+@utility geo {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23C4A46C' stroke-width='1'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h16M56 36h16M36 0v16M36 56v16' opacity='.6'/%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+.geo-dark {
+  isolation: isolate;
+}
+.geo-dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.07;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23C4A46C' stroke-width='1'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3C/svg%3E");
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, #000, transparent 70%);
+}
+
+/* One gentle reflection across gold-foil surfaces. */
+.foil-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 244, 214, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: foil-sweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+@keyframes foil-sweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foil-sweep {
+    display: none;
+  }
+}
+
+/* home service cards: image zoom on the hovered card only */
+.ph-svc-img {
+  transition: transform 0.4s ease-out;
+}
+.ph-svc-card:hover .ph-svc-img,
+.ph-svc-card:focus-visible .ph-svc-img {
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-svc-card:hover .ph-svc-img,
+  .ph-svc-card:focus-visible .ph-svc-img {
+    transform: none;
   }
 }

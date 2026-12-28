@@ -17,7 +17,7 @@ const AdminLoginPage = lazy(() => import('@/pages/admin/AdminLoginPage'))
 const AdminDashboardPage = lazy(() => import('@/pages/admin/AdminDashboardPage'))
 
 const page = (node: ReactNode) => (
-  <Suspense fallback={<div className="min-h-[60vh]" />}>{node}</Suspense>
+  <Suspense fallback={<div data-route-pending className="min-h-[60vh]" />}>{node}</Suspense>
 )
 
 export const router = createBrowserRouter([

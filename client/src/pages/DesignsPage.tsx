@@ -105,7 +105,7 @@ function S1() {
     return () => window.clearTimeout(t)
   }, [on])
   return (
-    <section className="relative overflow-hidden bg-[#0a0a28] text-paper">
+    <section className="relative overflow-hidden bg-[#0b1327] text-paper">
       <div className="grid lg:grid-cols-[0.9fr_1.4fr]">
         <div className="px-6 py-20 lg:py-24 lg:pr-12 lg:pl-[max(1.25rem,calc((100vw-76rem)/2))]">
           <Head dark>What we do for your brand</Head>
@@ -151,8 +151,8 @@ function S1() {
               )}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a28] via-transparent to-transparent lg:from-[#0a0a28]/80" />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a0a28]/90 to-transparent p-8 lg:p-12">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0b1327] via-transparent to-transparent lg:from-[#0b1327]/80" />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1327]/90 to-transparent p-8 lg:p-12">
             <p key={on} className="animate-fade-up max-w-md text-lg">
               {items[on]!.d}
             </p>
@@ -188,7 +188,7 @@ function S2() {
                 alt=""
                 className="absolute inset-0 size-full object-cover transition duration-1000 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a28]/95 via-[#0a0a28]/25 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b1327]/95 via-[#0b1327]/25 to-transparent" />
               <span className="absolute top-4 right-4 flex size-11 items-center justify-center rounded-full bg-white/90 text-ink opacity-0 transition group-hover:opacity-100">
                 <ArrowUpRight className="size-5" />
               </span>
@@ -236,8 +236,8 @@ function S3() {
                 className={cn(
                   'absolute inset-0 transition',
                   on === i
-                    ? 'bg-gradient-to-t from-[#0a0a28]/90 to-transparent'
-                    : 'bg-[#0a0a28]/65',
+                    ? 'bg-gradient-to-t from-[#0b1327]/90 to-transparent'
+                    : 'bg-[#0b1327]/65',
                 )}
               />
               <div className="absolute bottom-0 flex w-full items-end gap-4 p-6">
@@ -337,7 +337,7 @@ function S5() {
 /** S6: six tall photo columns. */
 function S6() {
   return (
-    <section className="bg-[#0a0a28] py-24 text-paper">
+    <section className="bg-[#0b1327] py-24 text-paper">
       <div className="container-page">
         <Head dark sub={SUB}>
           Everything under one roof
@@ -354,7 +354,7 @@ function S6() {
                 alt=""
                 className="absolute inset-0 size-full object-cover opacity-70 transition duration-700 group-hover:scale-110 group-hover:opacity-100"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a28] via-transparent to-[#0a0a28]/40" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b1327] via-transparent to-[#0b1327]/40" />
               <Num i={i} className="absolute top-4 left-4 text-2xl text-brand" />
               <div className="absolute inset-x-0 bottom-0 p-4">
                 <x.icon className="mb-2 size-6 text-brand" />
@@ -390,7 +390,7 @@ function S7() {
               alt=""
               className="absolute inset-0 size-full object-cover transition duration-1000 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a28]/95 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b1327]/95 via-transparent to-transparent" />
             <div className="absolute bottom-0 p-8 text-paper">
               <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold tracking-widest text-ink uppercase">
                 Featured
@@ -411,7 +411,7 @@ function S7() {
                   alt=""
                   className="absolute inset-0 size-full object-cover transition duration-1000 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a28]/90 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b1327]/90 to-transparent" />
                 <div className="absolute bottom-0 p-6 text-paper">
                   <h3 className="text-xl font-bold">{items[i]!.t}</h3>
                 </div>
@@ -460,7 +460,7 @@ function S8() {
                 alt=""
                 className="absolute inset-0 size-full object-cover transition duration-1000 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a28]/90 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b1327]/90 via-transparent to-transparent" />
               <div className="absolute top-0 right-0 size-24 bg-brand [clip-path:polygon(100%_0,0_0,100%_100%)]" />
               <x.icon className="absolute top-3 right-3 size-6 text-ink" />
               <div className="absolute inset-x-0 bottom-0 translate-y-[4.5rem] bg-ink p-6 text-paper transition duration-500 group-hover:translate-y-0">
@@ -515,7 +515,7 @@ function S9() {
               alt=""
               className="absolute inset-0 size-full object-cover transition duration-1000 group-hover:scale-110"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a28] via-[#0a0a28]/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b1327] via-[#0b1327]/30 to-transparent" />
             <div className="absolute bottom-0 p-7">
               <Num i={i} className="text-5xl text-white/30" />
               <h3 className="mt-1 text-2xl font-bold">{x.t}</h3>
@@ -573,12 +573,12 @@ function S11() {
         alt=""
         className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-110"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a28]/90 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0b1327]/90 to-transparent" />
       <h3 className="absolute bottom-5 left-5 text-lg font-bold text-paper">{x.t}</h3>
     </a>
   ))
   return (
-    <section className="overflow-hidden bg-[#0a0a28] py-24 text-paper">
+    <section className="overflow-hidden bg-[#0b1327] py-24 text-paper">
       <div className="container-page text-center">
         <Head dark center sub={SUB}>
           A full-service print shop
@@ -838,7 +838,7 @@ function Aa() {
 /** b: navy mesh with glowing ring. */
 function Ab() {
   return (
-    <section className="relative overflow-hidden bg-[#0a0a28] py-24 text-paper">
+    <section className="relative overflow-hidden bg-[#0b1327] py-24 text-paper">
       <div className="absolute -top-32 -left-20 size-[32rem] rounded-full bg-brand/25 blur-[140px]" />
       <div className="absolute -right-20 bottom-0 size-[32rem] rounded-full bg-[#4a4ae0]/35 blur-[140px]" />
       <div className="dot-grid absolute inset-0 opacity-30" />
