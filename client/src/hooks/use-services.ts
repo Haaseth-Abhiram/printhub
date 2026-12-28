@@ -5,7 +5,7 @@ import { fallbackServices } from '@/content/services'
 /** Falls back to the bundled catalogue if the API is down or too slow. */
 async function loadServices(): Promise<Service[]> {
   try {
-    const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 4000))
+    const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))
     return await Promise.race([api<Service[]>('/services'), timeout])
   } catch {
     return fallbackServices
@@ -13,7 +13,7 @@ async function loadServices(): Promise<Service[]> {
 }
 
 export function useServices() {
-  return useQuery({ queryKey: ['services'], queryFn: loadServices })
+  return useQuery({ queryKey: ['services'], queryFn: loadServices, placeholderData: fallbackServices })
 }
 
 export function useService(slug: string | undefined) {
@@ -21,7 +21,7 @@ export function useService(slug: string | undefined) {
     queryKey: ['services', slug],
     queryFn: async () => {
       try {
-        const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 4000))
+        const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))
         return await Promise.race([api<Service>(`/services/${slug}`), timeout])
       } catch {
         const found = fallbackServices.find((s) => s.slug === slug)
@@ -29,6 +29,7 @@ export function useService(slug: string | undefined) {
         return found
       }
     },
+    placeholderData: () => fallbackServices.find((s) => s.slug === slug),
     enabled: Boolean(slug),
   })
 }
