@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: printhub-api
+    runtime: node
+    plan: starter # persistent disks need a paid plan
+    buildCommand: npm ci && npm run build -w server
+    startCommand: npm run start -w server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/printhub.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+    disk:
+      name: printhub-data
+      mountPath: /var/data
+      sizeGB: 1
